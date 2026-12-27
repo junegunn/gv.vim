@@ -108,7 +108,7 @@ function! s:open(visual, ...)
   call s:split(a:0)
   call s:scratch()
   if type == 'commit'
-    execute 'e' escape(target, ' ')
+    execute 'e' fnameescape(target)
     nnoremap <silent> <buffer> gb :GBrowse<cr>
   elseif type == 'diff'
     call s:fill(target)
@@ -181,7 +181,7 @@ endfunction
 function! s:fill(cmd)
   setlocal modifiable
   %delete _
-  silent execute 'read' escape('!'.a:cmd, '%')
+  silent execute 'read' escape('!'.a:cmd, '%#')
   normal! gg"_dd
   setlocal nomodifiable
 endfunction
@@ -316,7 +316,7 @@ function! s:gv(bang, visual, line1, line2, args) abort
   let root = FugitiveFind(':/')
   try
     if cwd !=# root
-      execute cd escape(root, ' ')
+      execute cd fnameescape(root)
     endif
     if a:args =~ '?$'
       if len(a:args) > 1
@@ -336,7 +336,7 @@ function! s:gv(bang, visual, line1, line2, args) abort
     return s:warn(v:exception)
   finally
     if getcwd() !=# cwd
-      execute cd escape(cwd, ' ')
+      execute cd fnameescape(cwd)
     endif
   endtry
 endfunction
